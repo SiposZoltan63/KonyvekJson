@@ -11,7 +11,8 @@
             <ColumnDefinition Width="1*"/>
             <ColumnDefinition Width="1.5*"/>
         </Grid.ColumnDefinitions>
-        <DataGrid x:Name="dataGrid" Grid.Column="1" Margin="5"/>
+        <DataGrid x:Name="dataGrid" Grid.Column="1" Margin="5" SelectionChanged="dataGrid_SelectionChanged"/>
+
         <StackPanel Grid.Column="0">
             <Label Content="Cím:" Margin="8"/>
             <TextBox x:Name="cimek" Text="A gyűrűk ura" Margin="8"/>
@@ -33,7 +34,7 @@
             <CheckBox Content="Elkészült?" x:Name="elkeszulte" />
             <Button Content="Hozzáadás" Margin="2" Click="hozzaadas_Click"/>
             <Button Content="Módosítás" Margin="2" Click="modosit_Click"/>
-            <Button Content="Törlés" Margin="2"/>
+            <Button Content="Törlés" Margin="2" Click="torles_Click"/>
         </StackPanel>
     </Grid>
 </Window>

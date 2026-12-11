@@ -1,5 +1,6 @@
 ﻿using System.IO;
 using System.Text;
+using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
@@ -41,12 +42,26 @@ namespace KonyvekJsonWPF
             konyvek.Add(uj);
             dataGrid.ItemsSource = konyvek;
             dataGrid.Items.Refresh();
+            string fajlba = JsonSerializer.Serialize(konyvek);
+            File.WriteAllText("konyvek.json",fajlba);
         }
         private void modosit_Click(object sender, RoutedEventArgs e)
         {
             if (dataGrid.SelectedItem is Konyv)
             {
                 var k = dataGrid.SelectedItem as Konyv;
+                k.cim = cimek.Text;
+                k.szerzok = new List<String>() {szerzok.Text};
+                k.kiado.nev = kiadoknev.Text;
+                k.kiado.kiadas_ev = int.Parse(kiadasev.Text);
+                k.kiado.orszag = kiadasorszag.Text;
+                k.oldalszam = int.Parse(oldalszam.Text);
+                k.kategoriak = kategoriak.Text.Split(",").ToList();
+                k.ar = int.Parse(ar.Text);
+                k.elkeszult = elkeszulte.IsChecked == true;
+                dataGrid.Items.Refresh();
+                string fajlba = JsonSerializer.Serialize(konyvek);
+                File.WriteAllText("konyvek.json",fajlba);
             }
         }
         private void torles_Click(object sender, RoutedEventArgs e)
@@ -56,6 +71,25 @@ namespace KonyvekJsonWPF
                 var k = dataGrid.SelectedItem as Konyv;
                 konyvek.Remove(k);
                 dataGrid.Items.Refresh();
+                string fajlba = JsonSerializer.Serialize(konyvek);
+                File.WriteAllText("konyvek.json", fajlba);
+            }
+        }
+
+        private void dataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is Konyv)
+            {
+                var k = dataGrid.SelectedItem as Konyv;
+                cimek.Text = k.cim;
+                szerzok.Text =""+ k.szerzok;
+                kiadoknev.Text = k.kiado.nev;
+                kiadasev.Text = "" + k.kiado.kiadas_ev;
+                kiadasorszag.Text = k.kiado.orszag;
+                oldalszam.Text = ""+ k.oldalszam;
+                kategoriak.Text="" + k.kategoriak;
+                ar.Text =""+ k.ar;
+                elkeszulte.IsChecked = k.elkeszult;
             }
         }
     }

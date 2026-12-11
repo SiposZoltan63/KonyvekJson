@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("KonyvekJsonWPF")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a818548c36e97f5e061d4ec304be1f7a60f95c59")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4a7a31c392f8eeae70f9eddb0ced0527f95aef46")]
 [assembly: System.Reflection.AssemblyProductAttribute("KonyvekJsonWPF")]
 [assembly: System.Reflection.AssemblyTitleAttribute("KonyvekJsonWPF")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
