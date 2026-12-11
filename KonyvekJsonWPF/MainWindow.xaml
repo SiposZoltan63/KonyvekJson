@@ -1,0 +1,28 @@
+﻿<Window x:Class="KonyvekJsonWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:KonyvekJsonWPF"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1*"/>
+            <ColumnDefinition Width="1.5*"/>
+        </Grid.ColumnDefinitions>
+        <DataGrid Grid.Column="1" Margin="5" SelectionChanged="valasztott"/>
+        <StackPanel Grid.Column="0">
+            <Label Content="Cím:" Margin="8"/>
+            <TextBox Text="A gyűrűk ura" Margin="8"/>
+            <Label Content="Szerző:" Margin="8"/>
+            <TextBox Text="J.R.R. Tolkien" Margin="8"/>
+            <Label Content="Kiadónév:" Margin="8"/>
+            <TextBox Text="Európa" Margin="8"/>
+            <Label Content="Kiadási év:" Margin="8"/>
+            <TextBox Text="1954" Margin="8"/>
+            <Label Content="Kiadási ország:" Margin="8"/>
+            <TextBox Text="Magyarország" Margin="8"/>
+        </StackPanel>
+    </Grid>
+</Window>
