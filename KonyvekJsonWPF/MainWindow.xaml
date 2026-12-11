@@ -5,24 +5,35 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:KonyvekJsonWPF"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Könyvek" Height="750" Width="800">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="1*"/>
             <ColumnDefinition Width="1.5*"/>
         </Grid.ColumnDefinitions>
-        <DataGrid Grid.Column="1" Margin="5" SelectionChanged="valasztott"/>
+        <DataGrid x:Name="dataGrid" Grid.Column="1" Margin="5"/>
         <StackPanel Grid.Column="0">
             <Label Content="Cím:" Margin="8"/>
-            <TextBox Text="A gyűrűk ura" Margin="8"/>
+            <TextBox x:Name="cimek" Text="A gyűrűk ura" Margin="8"/>
             <Label Content="Szerző:" Margin="8"/>
-            <TextBox Text="J.R.R. Tolkien" Margin="8"/>
+            <TextBox x:Name="szerzok" Text="J.R.R. Tolkien" Margin="8"/>
             <Label Content="Kiadónév:" Margin="8"/>
-            <TextBox Text="Európa" Margin="8"/>
+            <TextBox x:Name="kiadoknev" Text="Európa" Margin="8"/>
             <Label Content="Kiadási év:" Margin="8"/>
-            <TextBox Text="1954" Margin="8"/>
+            <TextBox x:Name="kiadasev" Text="1954" Margin="8"/>
             <Label Content="Kiadási ország:" Margin="8"/>
-            <TextBox Text="Magyarország" Margin="8"/>
+            <TextBox x:Name="kiadasorszag" Text="Magyarország" Margin="8"/>
+            <Label Content="Oldalszám:" Margin="8"/>
+            <TextBox x:Name="oldalszam" Text="1178" Margin="8"/>
+            <Label Content="Kategóriák:" Margin="8"/>
+            <TextBox x:Name="kategoriak" Text="Fantasy,Kaland" Margin="8"/>
+            <Label Content="Ár:" Margin="8"/>
+            <TextBox x:Name="ar" Text="11780" Margin="8"/>
+            <Label Content="Elkészült?:" Margin="8"/>
+            <CheckBox Content="Elkészült?" x:Name="elkeszulte" />
+            <Button Content="Hozzáadás" Margin="2" Click="hozzaadas_Click"/>
+            <Button Content="Módosítás" Margin="2" Click="modosit_Click"/>
+            <Button Content="Törlés" Margin="2"/>
         </StackPanel>
     </Grid>
 </Window>

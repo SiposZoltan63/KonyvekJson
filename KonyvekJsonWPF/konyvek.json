@@ -1,5 +1,4 @@
-{
-  "konyvtar": [
+[
     {
       "cim": "A gyűrűk ura",
       "szerzok": ["J.R.R. Tolkien"],
@@ -131,4 +130,3 @@
       "elkeszult": true
     }
   ]
-}
